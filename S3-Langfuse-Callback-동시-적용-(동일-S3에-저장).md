@@ -6,7 +6,7 @@
 ## S3 Callback의 저장 경로
 ![image](https://github.com/user-attachments/assets/cf0478b7-a37e-45e7-884d-3b3efae2f1bf)
 ![image](https://github.com/user-attachments/assets/b3566e92-204b-40c0-9262-961f4f4fe67a)
-## Langfuse 저장 경로
+## Langfuse Callback의 저장 경로
 ![image](https://github.com/user-attachments/assets/18029d93-de73-48a8-9d63-56c7b6cc38b0)
 ![image](https://github.com/user-attachments/assets/5d3dffd0-7318-4b82-98da-b0296b2cc099)
 ![image](https://github.com/user-attachments/assets/c5ef115e-517a-4235-815c-084d87aa01aa)
