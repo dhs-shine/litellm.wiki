@@ -1,4 +1,4 @@
-- turn_off_message_logging은 전역 설정. callback이 여러개라면 일괄로 적용됨
+- turn_off_message_logging은 전역 설정. callback이 여러개라면 일괄로 적용됨 https://docs.litellm.ai/docs/proxy/logging#redact-messages-response-content
 - s3는 원본 input / output 포함 log
 - langfuse는 input / output redact된 log
 - 저장하기 위해서 langfuse 전용 turn_off_message_logging 옵션 추가
