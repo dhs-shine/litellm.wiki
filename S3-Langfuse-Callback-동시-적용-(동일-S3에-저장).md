@@ -1,5 +1,5 @@
 - 동일 S3를 S3/Langfuse Callback 저장소로 같이 써도 되는지 확인
-- https://github.com/dhs-shine/litellm/commit/9d22a2193570a1b81a7482abe9cc242a2a7b71fe
+- Callback 동시 활성화한 litellm config.yaml: https://github.com/dhs-shine/litellm/commit/9d22a2193570a1b81a7482abe9cc242a2a7b71fe
 # 최상위 경로
 - 동일 S3 안에서 분리해서 저장 가능
 ![image](https://github.com/user-attachments/assets/4bedf6d7-6764-431e-94f3-241dccb546f7)
