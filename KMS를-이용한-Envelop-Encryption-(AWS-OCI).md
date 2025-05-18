@@ -10,4 +10,4 @@
 - 봉투 암호화 된 결과물 예시: https://github.com/dhs-shine/kms-envelope-encryption-test/blob/main/results/aws.txt
 - SCP는 공식 문서상에서 API나 SDK 레퍼런스가 없음. 문의 필요
 - LiteLLM S3 Logger를 상속하거나 Custom Logger를 구현해서 위 봉투암호화를 구현해야함.
-- D-K..는 GCP 위에서 돌아가며 Tink 라이브러리 기반으로 SDK를 구현한 것으로 보임. DEK를 이용한 봉투암호화까지 구현되어 있을수도 있음.
+- D-K..는 GCP 위에서 돌아가며 Google Tink 라이브러리 기반으로 SDK를 구현한 것으로 보임. DEK를 이용한 봉투암호화까지 구현되어 있을수도 있음.
