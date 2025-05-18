@@ -5,7 +5,6 @@
 - 위 두가지 기능을 제공함
 - Encryption만 허용할거면 1번 API에 대한 접근권한만 제공하고, Decryption만 허용할거면 2번 API 접근권한만 제공함 (IAM으로 Service Account의 권한 제어)
 - 1, 2번 기능은 KEK로 DEK 암호화/복호화만 지원하므로 DEK로 데이터를 암호화 하고 저장하는 봉투암호화(암호화된 DEK + 암호화된 데이터 + KEK id 묶어서 스토리지에 저장)는 직접 구현해야함 (boto3(aws), oci 모두 sdk에서 미지원)
-- 위 sdk들은 KEK로 DEK 발급하는 기능이랑 KEK로 암호화된 DEK 복호화하는 기능만 제공함
 - AWS/OCI 공식 SDK로 봉투암호화 구현한 예제: https://github.com/dhs-shine/kms-envelope-encryption-test
 - 봉투 암호화 된 결과물 예시: https://github.com/dhs-shine/kms-envelope-encryption-test/blob/main/results/aws.txt
 - SCP는 공식 문서상에서 KMS API나 SDK 레퍼런스가 없음. 문의 필요
