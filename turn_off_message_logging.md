@@ -32,3 +32,16 @@ s3에는 원본 메시지, langfuse에는 마스킹된 메시지가 저장됩니
 StandardCallbackDynamicParams에 새 옵션을 추가하는 것도 문제 없습니다.
 추가 구현이 필요하다면, 실제 코드 패치 예시도 바로 제공해드릴 수 있습니다.
 원하시면 "실제 코드 패치 예시"를 요청해주세요!
+
+진행 시켜
+
+변경 사항을 모두 적용했습니다.
+요약
+StandardCallbackDynamicParams에 turn_off_message_logging_langfuse 옵션을 추가했습니다.
+메시지 마스킹 함수(should_redact_message_logging, redact_message_input_output_from_logging)에 콜백 이름 인자를 추가하여, langfuse 콜백일 때만 별도 옵션(turn_off_message_logging_langfuse)을 우선 적용하도록 했습니다.
+실제 콜백 실행부에서 langfuse 콜백에는 마스킹된 결과, s3 등 다른 콜백에는 원본 메시지를 전달하도록 분기 처리했습니다.
+이제 다음과 같이 사용하면 됩니다:
+전역 turn_off_message_logging은 False로 두고,
+langfuse 콜백에만 turn_off_message_logging_langfuse=True를 동적 파라미터로 전달하면,
+s3에는 원본 메시지, langfuse에는 마스킹된 메시지가 저장됩니다.
+테스트나 추가 확인이 필요하면 말씀해 주세요!
