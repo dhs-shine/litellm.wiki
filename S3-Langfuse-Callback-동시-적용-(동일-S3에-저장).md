@@ -1,3 +1,4 @@
+- 동일 S3를 S3/Langfuse Callback 저장소로 같이 써도 되는지 확인
 - https://github.com/dhs-shine/litellm/commit/9d22a2193570a1b81a7482abe9cc242a2a7b71fe
 # 최상위 경로
 - 동일 S3 안에서 분리해서 저장 가능
