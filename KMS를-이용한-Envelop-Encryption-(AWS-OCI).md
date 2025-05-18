@@ -1,7 +1,7 @@
 ![image](https://github.com/user-attachments/assets/aea7bcc3-c0e6-41ca-8f57-4e9e8079492b)
 - KMS는 HSM(Hareware Security Module)에 KEK(Key Encryption Key: Master key)를 저장해 두고
-  - 1. SDK 사용자에게 KEK로 Encryption된 DEK(Data Encryption Key) + 암호화 안된 DEK를 리턴해주는 DEK 발급 기능
-  - 2. 암호화된 DEK를 Decrypt 해주는 기능
+  1. SDK 사용자에게 KEK로 Encryption된 DEK(Data Encryption Key) + 암호화 안된 DEK를 리턴해주는 DEK 발급 기능
+  2. 암호화된 DEK를 Decrypt 해주는 기능
 - 위 두가지 기능을 제공함
 - Encryption만 허용할거면 1번 API에 대한 접근권한만 제공하고, Decryption만 허용할거면 2번 API 접근권한만 제공함 (IAM으로 Service Account의 권한 제어)
 - 1, 2번 기능을 이용해서 DEK로 데이터 암호화 하고 (암호화된 DEK + 암호화된 데이터 + KEK id)를 저장하는 봉투암호화는 직접 구현해야함 (boto3(aws), oci 모두 sdk에서 미지원)
