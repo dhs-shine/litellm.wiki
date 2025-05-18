@@ -9,3 +9,4 @@
 - 공식 SDK로 봉투암호화 구현한 예제: https://github.com/dhs-shine/kms-envelope-encryption-test
 - 봉투 암호화 된 결과물 예시: https://github.com/dhs-shine/kms-envelope-encryption-test/blob/main/results/aws.txt
 - SCP는 공식 문서상에서 API나 SDK 레퍼런스가 없음. 문의 필요
+- LiteLLM S3 Logger를 상속하거나 Custom Logger를 구현해서 위 봉투암호화를 구현해야함.
