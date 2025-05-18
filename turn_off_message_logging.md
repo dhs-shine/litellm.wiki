@@ -147,3 +147,30 @@ redact_messages.py는 일반적인 마스킹 규칙과 실제 마스킹 실행�
 LangFuseLogger는 turn_off_message_logging_langfuse 옵션에 따라 마스킹을 수행할지 말지 자체적으로 결정하고 perform_redaction을 호출합니다.
 litellm_logging.py는 각 콜백에 redact_result() 메서드가 있는지 확인하고, 있으면 해당 메서드를 통해 마스킹 결과를 얻어 사용합니다.
 이로써 메시지 마스킹 로직의 책임이 더 명확하게 분리되었습니다.
+
+langfuse말고는 redact_result 라는 메서드가 없는데, 나머지 기능들에 영향이 없는게 맞아?
+
+네, 맞습니다. langfuse 외에 다른 콜백들에 redact_result 메서드가 없더라도 기능에 영향이 없습니다.
+변경 내용을 다시 설명드리겠습니다. litellm_core_utils/litellm_logging.py 파일의 success_handler 함수에서 콜백을 처리하는 부분은 다음과 같이 수정되었습니다:
+Apply
+이 코드의 핵심은 hasattr(callback, "redact_result") 체크입니다.
+콜백 객체가 redact_result 메서드를 가지고 있다면 (예: LangFuseLogger):
+if 블록이 실행됩니다.
+callback.redact_result(self.model_call_details, result)를 호출하여 해당 콜백 객체 내부의 마스킹 정책에 따라 결과를 얻습니다.
+콜백 객체가 redact_result 메서드를 가지고 있지 않다면 (예: S3Logger, 다른 대부분의 콜백):
+else 블록이 실행됩니다.
+기존처럼 redact_message_input_output_from_logging(...) 함수를 호출하여 일반적인 마스킹 정책을 적용한 결과를 얻습니다.
+redact_messages.py에서 langfuse 관련 분기 로직을 제거했기 때문에, 이제 redact_message_input_output_from_logging 함수는 전역 설정(litellm.turn_off_message_logging), 헤더 등 콜백 종류와 무관한 일반적인 마스킹 규칙에 따라서만 동작합니다.
+따라서 langfuse 외의 다른 콜백들은 redact_result 메서드가 없으므로 else 블록을 타게 되고, 이전과 동일하게 일반적인 마스킹 규칙에 따라 처리된 결과를 받게 됩니다. 이는 원래 의도했던 s3 등 다른 콜백의 동작 방식(마스킹 없는 저장)과 일치합니다.
+결론적으로, 다른 콜백들의 기능에는 영향이 없도록 안전하게 변경되었습니다.
+CustomLogger인 경우 result를 안받고 redacted_result_map[callback]으로 대체했는데 이것도 문제가 없는게 맞아?
+
+네, 맞습니다. CustomLogger의 logging_hook 메서드에 result 대신 redacted_result_map[callback]의 값을 전달하도록 수정한 것은 문제가 없습니다. 오히려 의도한 새로운 설계에 더 부합합니다.
+이전에 logging_hook에 전달되던 redacted_result_for_langfuse와 redacted_result_for_others 변수들은 결국 redact_message_input_output_from_logging 함수의 반환값이었습니다. 이 함수는 입력 result를 받아서 마스킹 정책에 따라 수정된 결과를 반환했죠.
+이제는 redacted_result_map[callback]가 다음 두 가지 중 하나의 값을 가집니다:
+해당 callback 객체에 redact_result 메서드가 있는 경우: callback.redact_result(self.model_call_details, result)의 반환값.
+해당 callback 객체에 redact_result 메서드가 없는 경우: redact_message_input_output_from_logging(self.model_call_details, result)의 반환값.
+즉, redacted_result_map[callback]는 각각의 콜백에 적용될 적절한 마스킹 정책이 반영된 결과를 담고 있습니다.
+CustomLogger의 logging_hook 메서드는 일반적으로 로깅 통합 대상에게 최종적으로 전달될 응답 객체(result 파라미터)를 받아서 처리하도록 설계되어 있습니다. 따라서 redacted_result_map[callback]에 담긴, 각 콜백에게 전달되어야 할 마스킹된(또는 마스킹되지 않은) 최종 응답 객체를 logging_hook의 result 파라미터로 전달하는 것은 매우 적절한 방식입니다.
+이는 각 콜백이 logging_hook에서 자신이 기대하는 형태(마스킹 정책이 적용된 또는 적용되지 않은)의 result를 받을 수 있도록 보장하며, litellm_logging.py는 마스킹 로직 자체를 콜백 또는 범용 함수에 위임하고 최종 결과만 받아서 전달하는 역할만 수행하게 됩니다.
+따라서 CustomLogger 구현체들은 logging_hook 메서드의 result 파라미터로 자신에게 맞는 마스킹 정책이 적용된 데이터를 기대하고 처리하게 되므로, 기능상의 문제는 발생하지 않습니다.
