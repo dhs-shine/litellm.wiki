@@ -5,6 +5,6 @@ router.py의 get_available_deployment() 메서드
 
 - lowest_tpm_rpm_v2의async_get_available_deployments는 그보다 아래에서 routing_strategy에 의해 각각 동작. 현재 쓰고 있는건 usabe-based-routing-v2
 ![image](https://github.com/user-attachments/assets/be638cb5-6096-456d-a762-64ad947f4442)
-- 실제 에러 발생시키는 부분은
+- config.yaml의 model_list아래 litellm_params의 rpm을 걸어두었을 때 실제 에러 발생시키는 부분은
 ![image](https://github.com/user-attachments/assets/bb3a7553-7cb2-40e5-b49a-c728bcf986b2)
-- lazy exception을 발생시켜서 저기까지 넘겨줄 수 있는지?
+- lazy exception으로 동일하게 처리 가능할지?
