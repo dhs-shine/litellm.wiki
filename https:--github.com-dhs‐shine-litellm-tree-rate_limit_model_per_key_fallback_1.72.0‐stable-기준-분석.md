@@ -36,3 +36,5 @@ Traceback (most recent call last):
     raise HTTPException(
 fastapi.exceptions.HTTPException: 429: Max parallel request limit reached Crossed TPM / RPM / Max Parallel Request Limit. Hit limit for model_per_key. Current usage: max_parallel_requests: 2.0, current_rpm: 4.0, current_tpm: 30195.0. Current limits: max_parallel_requests: None, rpm_limit: 3, tpm_limit: None.
 ```
+- route_request까지 넘어가야 폴백 핸들링이 될건데, 이전에 에러가 발생해서 중지됨
+![image](https://github.com/user-attachments/assets/0198a580-1be5-4d5a-a322-1437db2f21ba)
