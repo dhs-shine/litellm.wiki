@@ -9,6 +9,9 @@
 ![image](https://github.com/user-attachments/assets/bb3a7553-7cb2-40e5-b49a-c728bcf986b2)
 - lazy exception으로 동일하게 처리 가능할지?
 
-## lowset_tpm_rpm_v2 async_get_available_deployments에서 error catch 되는 시점
+## lowest_tpm_rpm_v2 async_get_available_deployments에서 error catch 되는 시점
 ![image](https://github.com/user-attachments/assets/b8f6d36c-5fe7-45e2-b50f-28d412c5b491)
+
+## parallel_request_limiter_v2
+![image](https://github.com/user-attachments/assets/9761dd7f-0d52-462c-b01f-63cf0fb28798)
 
