@@ -1,4 +1,4 @@
-router.py의 get_available_deployment() 메서드
+## router.py의 get_available_deployment() 메서드
 
 - parallel_request_limiter_v2의 async_pre_call_hook이 먼저 호출됨
 ![image](https://github.com/user-attachments/assets/6c6f981a-b059-4edb-a7cc-3c56fbeea384)
@@ -8,3 +8,7 @@ router.py의 get_available_deployment() 메서드
 - config.yaml의 model_list아래 litellm_params의 rpm을 걸어두었을 때 실제 에러 발생시키는 부분은
 ![image](https://github.com/user-attachments/assets/bb3a7553-7cb2-40e5-b49a-c728bcf986b2)
 - lazy exception으로 동일하게 처리 가능할지?
+
+## lowset_tpm_rpm_v2 async_get_available_deployments에서 error catch 되는 시점
+![image](https://github.com/user-attachments/assets/b8f6d36c-5fe7-45e2-b50f-28d412c5b491)
+
